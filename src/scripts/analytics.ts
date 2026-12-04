@@ -4,8 +4,9 @@
  * Regras:
  * - Nunca enviar dados pessoais (nome, e-mail, telefone, mensagem).
  * - URLs de link são enviadas sem query string e sem hash.
- * - Fora do domínio de produção o gtag não é configurado (ver Layout.astro),
- *   então estes eventos não geram hits em dev nem em previews da Vercel.
+ * - Os eventos vão para o dataLayer; quem os envia ao GA4, Meta, Google Ads etc.
+ *   é o Google Tag Manager (GTM-WK7TMQXV), que só carrega nos hosts de produção.
+ *   Em dev e previews da Vercel o GTM não carrega, então não há hits.
  *
  * Eventos:
  * - click_whatsapp      → clique em qualquer link wa.me
@@ -14,7 +15,8 @@
  * - click_nfp           → clique no portal da Nota Fiscal Paulista
  * - click_moodle        → clique no acesso ao Moodle (EAD)
  *
- * No GA4 (Admin > Eventos), marque como evento-chave: generate_lead,
+ * No GTM: criar um acionador "Evento personalizado" para cada nome acima.
+ * No GA4 (Admin > Eventos), marcar como evento-chave: generate_lead,
  * click_whatsapp, click_doacao.
  */
 
@@ -26,9 +28,9 @@ const FORM_LABELS: Record<string, string> = {
 };
 
 function track(name: string, params: EventParams = {}): void {
-	const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
-	if (typeof gtag !== 'function') return;
-	gtag('event', name, { page_path: window.location.pathname, ...params });
+	const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+	w.dataLayer = w.dataLayer || [];
+	w.dataLayer.push({ event: name, page_path: window.location.pathname, ...params });
 }
 
 function cleanUrl(href: string): string {
