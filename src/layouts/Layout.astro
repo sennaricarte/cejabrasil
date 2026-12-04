@@ -32,6 +32,22 @@ const ogImageURL = new URL(image, Astro.site);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- Google Tag Manager: só dispara no domínio de produção (sem hits em dev/previews) -->
+		<script is:inline>
+			if (['cejabrasil.org.br', 'www.cejabrasil.org.br'].includes(location.hostname)) {
+				(function (w, d, s, l, i) {
+					w[l] = w[l] || [];
+					w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+					var f = d.getElementsByTagName(s)[0],
+						j = d.createElement(s),
+						dl = l != 'dataLayer' ? '&l=' + l : '';
+					j.async = true;
+					j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+					f.parentNode.insertBefore(j, f);
+				})(window, document, 'script', 'dataLayer', 'GTM-WK7TMQXV');
+			}
+		</script>
+		<!-- End Google Tag Manager -->
 		<link rel="preload" href={lexend600} as="font" type="font/woff2" crossorigin />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" sizes="any" />
@@ -124,6 +140,15 @@ const ogImageURL = new URL(image, Astro.site);
 		</script>
 	</head>
 	<body class="bg-ceja-surface font-sans text-ceja-blue-dark antialiased">
+		<!-- Google Tag Manager (noscript) -->
+		<noscript
+			><iframe
+				src="https://www.googletagmanager.com/ns.html?id=GTM-WK7TMQXV"
+				height="0"
+				width="0"
+				style="display:none;visibility:hidden"></iframe></noscript
+		>
+		<!-- End Google Tag Manager (noscript) -->
 		<header class="fixed inset-x-0 top-0 z-50 shadow-sm">
 			<div class="border-b border-ceja-blue-light bg-ceja-blue-light/60">
 				<div
